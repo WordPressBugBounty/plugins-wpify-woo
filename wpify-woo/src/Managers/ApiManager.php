@@ -22,7 +22,7 @@ class ApiManager {
 		SettingsApi $settings_api,
 		FeedApi $feed_api
 	) {
-
+		$this->setup();
 	}
 
 	public function get_rest_url() {
@@ -46,7 +46,7 @@ class ApiManager {
 			return;
 		}
 
-		if ( ! WC()->is_rest_api_request() ) {
+		if ( ! WC()->is_rest_api_request() || ! $this->is_rest_route( '/' . self::REST_NAMESPACE . '/' ) ) {
 			return;
 		}
 
@@ -56,10 +56,26 @@ class ApiManager {
 			wc_load_cart();
 		}
 
-		// Store API token sessions (Cart-Token header) have no session cookie.
-		if ( WC()->session && method_exists( WC()->session, 'set_customer_session_cookie' ) ) {
+		// Only the country chosen by the customer must be remembered. Starting a session on other
+		// requests (some run on every page) would invalidate the login, registration and lost
+		// password nonces of guests. Store API token sessions (Cart-Token header) have no session cookie.
+		if (
+			$this->is_rest_route( '/' . self::REST_NAMESPACE . '/delivery-dates-country' )
+			&& WC()->session
+			&& method_exists( WC()->session, 'set_customer_session_cookie' )
+		) {
 			WC()->session->set_customer_session_cookie( true );
 		}
+	}
+
+	private function is_rest_route( string $route ): bool {
+		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Recommended
+		$current = ! empty( $_GET['rest_route'] )
+			? wp_unslash( $_GET['rest_route'] )
+			: wp_unslash( $_SERVER['REQUEST_URI'] ?? '' );
+		// phpcs:enable
+
+		return is_string( $current ) && false !== strpos( $current, $route );
 	}
 
 
