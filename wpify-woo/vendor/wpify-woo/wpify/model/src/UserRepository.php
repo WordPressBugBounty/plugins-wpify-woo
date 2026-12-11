@@ -4,8 +4,6 @@ declare (strict_types=1);
 namespace WpifyWooDeps\Wpify\Model;
 
 use WP_User;
-use WpifyWooDeps\Wpify\Model\Attributes\Meta;
-use WpifyWooDeps\Wpify\Model\Attributes\SourceObject;
 use WpifyWooDeps\Wpify\Model\Exceptions\CouldNotSaveModelException;
 use WpifyWooDeps\Wpify\Model\Exceptions\RepositoryNotInitialized;
 use WpifyWooDeps\Wpify\Model\Interfaces\ModelInterface;
@@ -84,28 +82,24 @@ class UserRepository extends Repository
      */
     public function save(ModelInterface $model): ModelInterface
     {
+        ['data' => $collected, 'meta' => $meta] = $this->collect_persistable_props($model);
+        // WP_User exposes its fields under data.*; the user functions expect them bare.
         $data = array();
-        foreach ($model->props() as $prop) {
-            if ($prop['readonly']) {
-                continue;
-            }
-            $source = $prop['source'];
-            if (method_exists($model, 'persist_' . $prop['name'])) {
-                $model->{'persist_' . $prop['name']}($model->{$prop['name']});
-            } elseif ($source instanceof SourceObject) {
-                $key = preg_replace('/^data\./', '', $source->key ?? $prop['name']);
-                $data[$key] = $model->{$prop['name']};
-            } elseif ($source instanceof Meta) {
-                $key = $source->meta_key ?? $prop['name'];
-                $value = $model->{$prop['name']};
-                // WordPress stores boolean user meta as string 'true'/'false'
-                if (is_bool($value)) {
-                    $value = $value ? 'true' : 'false';
-                }
-                $data['meta_input'][$key] = $value;
-            }
+        foreach ($collected as $key => $value) {
+            $data[preg_replace('/^data\./', '', $key)] = $value;
         }
-        if ($data['ID'] > 0) {
+        foreach ($meta as $key => $value) {
+            // WordPress stores boolean user meta as string 'true'/'false'
+            $data['meta_input'][$key] = is_bool($value) ? $value ? 'true' : 'false' : $value;
+        }
+        $is_update = ($data['ID'] ?? 0) > 0;
+        if ('' !== $model->password) {
+            $data['user_pass'] = $model->password;
+        } elseif (!$is_update) {
+            // wp_insert_user() requires a password; generate one when none was set.
+            $data['user_pass'] = wp_generate_password(24);
+        }
+        if ($is_update) {
             $result = wp_update_user($data);
             $action = 'update';
         } else {

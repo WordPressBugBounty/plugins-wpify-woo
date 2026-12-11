@@ -596,6 +596,7 @@ return array(
     'WpifyWooDeps\\Wpify\\Model\\SiteRepository' => $vendorDir . '/wpify/model/src/SiteRepository.php',
     'WpifyWooDeps\\Wpify\\Model\\Term' => $vendorDir . '/wpify/model/src/Term.php',
     'WpifyWooDeps\\Wpify\\Model\\TermRepository' => $vendorDir . '/wpify/model/src/TermRepository.php',
+    'WpifyWooDeps\\Wpify\\Model\\Transaction' => $vendorDir . '/wpify/model/src/Transaction.php',
     'WpifyWooDeps\\Wpify\\Model\\User' => $vendorDir . '/wpify/model/src/User.php',
     'WpifyWooDeps\\Wpify\\Model\\UserRepository' => $vendorDir . '/wpify/model/src/UserRepository.php',
     'WpifyWooDeps\\Wpify\\PluginUtils\\PluginUtils' => $vendorDir . '/wpify/plugin-utils/src/PluginUtils.php',

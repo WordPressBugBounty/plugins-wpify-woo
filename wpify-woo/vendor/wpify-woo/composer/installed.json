@@ -254,23 +254,23 @@
         },
         {
             "name": "guzzlehttp\/guzzle",
-            "version": "7.16.1",
-            "version_normalized": "7.16.1.0",
+            "version": "7.18.0",
+            "version_normalized": "7.18.0.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/guzzle\/guzzle.git",
-                "reference": "81755d989b3007ca7f88a069857553cd08e7dc2e"
+                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/guzzle\/guzzle\/zipball\/81755d989b3007ca7f88a069857553cd08e7dc2e",
-                "reference": "81755d989b3007ca7f88a069857553cd08e7dc2e",
+                "url": "https:\/\/api.github.com\/repos\/guzzle\/guzzle\/zipball\/fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
+                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "guzzlehttp\/promises": "^2.6",
-                "guzzlehttp\/psr7": "^2.13.2",
+                "guzzlehttp\/promises": "^2.6.2",
+                "guzzlehttp\/psr7": "^2.13.7",
                 "php": "^7.2.5 || ^8.0",
                 "psr\/http-client": "^1.0",
                 "symfony\/deprecation-contracts": "^2.5 || ^3.0",
@@ -283,7 +283,7 @@
                 "bamarni\/composer-bin-plugin": "^1.8.2",
                 "ext-curl": "*",
                 "guzzle\/client-integration-tests": "3.0.3",
-                "guzzlehttp\/test-server": "^0.7",
+                "guzzlehttp\/test-server": "^0.8",
                 "php-http\/message-factory": "^1.1",
                 "phpunit\/phpunit": "^8.5.52 || ^9.6.34",
                 "psr\/log": "^1.1 || ^2.0 || ^3.0"
@@ -293,7 +293,7 @@
                 "ext-intl": "Required for Internationalized Domain Name (IDN) support",
                 "psr\/log": "Required for using the Log middleware"
             },
-            "time": "2026-10-25T21:35:21+00:00",
+            "time": "2026-12-10T17:25:01+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -365,7 +365,7 @@
             ],
             "support": {
                 "issues": "https:\/\/github.com\/guzzle\/guzzle\/issues",
-                "source": "https:\/\/github.com\/guzzle\/guzzle\/tree\/7.16.1"
+                "source": "https:\/\/github.com\/guzzle\/guzzle\/tree\/7.18.0"
             },
             "funding": [
                 {
@@ -385,17 +385,17 @@
         },
         {
             "name": "guzzlehttp\/promises",
-            "version": "2.6.0",
-            "version_normalized": "2.6.0.0",
+            "version": "2.6.2",
+            "version_normalized": "2.6.2.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/guzzle\/promises.git",
-                "reference": "3d88c829bd5f13d13847b39067dbf09a60af2154"
+                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/guzzle\/promises\/zipball\/3d88c829bd5f13d13847b39067dbf09a60af2154",
-                "reference": "3d88c829bd5f13d13847b39067dbf09a60af2154",
+                "url": "https:\/\/api.github.com\/repos\/guzzle\/promises\/zipball\/72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
+                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
                 "shasum": ""
             },
             "require": {
@@ -406,7 +406,7 @@
                 "bamarni\/composer-bin-plugin": "^1.8.2",
                 "phpunit\/phpunit": "^8.5.52 || ^9.6.34"
             },
-            "time": "2026-10-18T12:46:59+00:00",
+            "time": "2026-11-21T03:45:23+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -452,7 +452,7 @@
             ],
             "support": {
                 "issues": "https:\/\/github.com\/guzzle\/promises\/issues",
-                "source": "https:\/\/github.com\/guzzle\/promises\/tree\/2.6.0"
+                "source": "https:\/\/github.com\/guzzle\/promises\/tree\/2.6.2"
             },
             "funding": [
                 {
@@ -472,17 +472,17 @@
         },
         {
             "name": "guzzlehttp\/psr7",
-            "version": "2.13.2",
-            "version_normalized": "2.13.2.0",
+            "version": "2.13.7",
+            "version_normalized": "2.13.7.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/guzzle\/psr7.git",
-                "reference": "adee536f95101929f262b8c59e8a61472f347d58"
+                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/guzzle\/psr7\/zipball\/adee536f95101929f262b8c59e8a61472f347d58",
-                "reference": "adee536f95101929f262b8c59e8a61472f347d58",
+                "url": "https:\/\/api.github.com\/repos\/guzzle\/psr7\/zipball\/efbd6638fa19e42cefbe89ed4f3467ed473991bb",
+                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb",
                 "shasum": ""
             },
             "require": {
@@ -506,7 +506,7 @@
             "suggest": {
                 "laminas\/laminas-httphandlerrunner": "Emit PSR-7 responses"
             },
-            "time": "2026-10-17T23:49:46+00:00",
+            "time": "2026-12-06T00:13:21+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -574,7 +574,7 @@
             ],
             "support": {
                 "issues": "https:\/\/github.com\/guzzle\/psr7\/issues",
-                "source": "https:\/\/github.com\/guzzle\/psr7\/tree\/2.13.2"
+                "source": "https:\/\/github.com\/guzzle\/psr7\/tree\/2.13.7"
             },
             "funding": [
                 {
@@ -2132,17 +2132,17 @@
         },
         {
             "name": "wpify\/custom-fields",
-            "version": "4.12.1",
-            "version_normalized": "4.12.1.0",
+            "version": "4.12.3",
+            "version_normalized": "4.12.3.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/wpify\/custom-fields.git",
-                "reference": "c6275e4b9859ce624b010768bafd002d5f690c7f"
+                "reference": "3871dae77de2b42d88bacdddd7ab143dae6584f6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/wpify\/custom-fields\/zipball\/c6275e4b9859ce624b010768bafd002d5f690c7f",
-                "reference": "c6275e4b9859ce624b010768bafd002d5f690c7f",
+                "url": "https:\/\/api.github.com\/repos\/wpify\/custom-fields\/zipball\/3871dae77de2b42d88bacdddd7ab143dae6584f6",
+                "reference": "3871dae77de2b42d88bacdddd7ab143dae6584f6",
                 "shasum": ""
             },
             "require": {
@@ -2162,7 +2162,7 @@
                 "wpackagist-plugin\/woocommerce": "^9.0",
                 "yoast\/phpunit-polyfills": "^2.0"
             },
-            "time": "2026-10-13T07:50:24+00:00",
+            "time": "2026-11-30T09:56:10+00:00",
             "type": "library",
             "extra": {
                 "installer-paths": {
@@ -2188,7 +2188,7 @@
             "description": "WPify Custom Fields",
             "support": {
                 "issues": "https:\/\/github.com\/wpify\/custom-fields\/issues",
-                "source": "https:\/\/github.com\/wpify\/custom-fields\/tree\/4.12.1"
+                "source": "https:\/\/github.com\/wpify\/custom-fields\/tree\/4.12.3"
             },
             "install-path": "..\/wpify\/custom-fields"
         },
@@ -2282,23 +2282,29 @@
         },
         {
             "name": "wpify\/model",
-            "version": "4.1.30",
-            "version_normalized": "4.1.30.0",
+            "version": "4.2.0",
+            "version_normalized": "4.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/wpify\/model.git",
-                "reference": "69bbec1469238ac3192d1d3fceab2fe48b2fd82f"
+                "reference": "a77d0d0d842f8cde562e407dd2901f0d8ce1a731"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/wpify\/model\/zipball\/69bbec1469238ac3192d1d3fceab2fe48b2fd82f",
-                "reference": "69bbec1469238ac3192d1d3fceab2fe48b2fd82f",
+                "url": "https:\/\/api.github.com\/repos\/wpify\/model\/zipball\/a77d0d0d842f8cde562e407dd2901f0d8ce1a731",
+                "reference": "a77d0d0d842f8cde562e407dd2901f0d8ce1a731",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.0.0"
             },
-            "time": "2026-07-08T11:10:27+00:00",
+            "require-dev": {
+                "phpunit\/phpunit": "^9.6",
+                "roots\/wordpress": "~7.0.2",
+                "wp-phpunit\/wp-phpunit": "~7.0.2",
+                "yoast\/phpunit-polyfills": "^1.1"
+            },
+            "time": "2026-12-05T15:37:35+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -2319,7 +2325,7 @@
             "description": "WPify Model",
             "support": {
                 "issues": "https:\/\/github.com\/wpify\/model\/issues",
-                "source": "https:\/\/github.com\/wpify\/model\/tree\/4.1.30"
+                "source": "https:\/\/github.com\/wpify\/model\/tree\/4.2.0"
             },
             "install-path": "..\/wpify\/model"
         },

@@ -37,6 +37,7 @@ build/                      # Webpack output (generated)
 - Dev server: `npm run start`
 - Production build: `npm run build`
 - Bundle analysis: `npm run build:analyze`
+- Format JS (Prettier, WordPress config): `npm run format`; check only: `npm run format:check`
 - PHP code standards: `composer run phpcs`
 - PHP auto-fix: `composer run phpcbf`
 - PHP integration tests: `composer test` (core), `composer test:wc` (WooCommerce), `composer test:all` — run via `ddev exec` locally; see `tests/php/README.md`
@@ -99,7 +100,7 @@ BaseIntegration (abstract)
 ## Code Style
 
 - **PHP**: WordPress Coding Standards (WPCS) — see `phpcs.xml` for project customizations
-- **JS**: WordPress scripts standards via `@wordpress/scripts`
+- **JS**: WordPress scripts standards via `@wordpress/scripts`; Prettier formatting (`.prettierrc.js`) is applied to staged JS by the pre-commit hook and checked in CI
 - **CSS**: SCSS, BEM-style with `wpifycf-` prefix, CSS custom properties (`--wpifycf-*`), container queries on `.wpifycf-app-instance` and `.wpifycf-field__control`
 - **Naming**: PHP namespace `Wpify\CustomFields` (PSR-4), React components PascalCase, JS helpers camelCase
 - **Prefix**: PHP globals `wpifycf`, text domain `wpify-custom-fields`
@@ -150,7 +151,7 @@ Two-axis strategy (see `docs/adr/0002-two-axis-test-strategy.md` and the Testing
 - **JS unit** (`tests/js/`) — Jest via wp-scripts: helper logic, `Field`/`MultiField`/`AppContext`, per-type `checkValidity`, and a mount-sweep rendering every field type in jsdom
 - **E2E** (`tests/e2e/`) — Playwright + wp-env, a fixed 8-spec smoke set; growth requires removing or justifying a spec, not appending
 
-CI (`.github/workflows/tests.yml`) runs phpcs, both PHP suites, JS unit, build, and E2E on every push/PR — all blocking.
+CI (`.github/workflows/tests.yml`) runs phpcs, both PHP suites, Prettier check, JS unit, build, and E2E on every push/PR — all blocking.
 
 ## Documentation
 

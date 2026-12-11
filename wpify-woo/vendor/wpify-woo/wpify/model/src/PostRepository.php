@@ -5,8 +5,6 @@ namespace WpifyWooDeps\Wpify\Model;
 
 use WP_Post;
 use WP_Query;
-use WpifyWooDeps\Wpify\Model\Attributes\Meta;
-use WpifyWooDeps\Wpify\Model\Attributes\SourceObject;
 use WpifyWooDeps\Wpify\Model\Exceptions\CouldNotSaveModelException;
 use WpifyWooDeps\Wpify\Model\Exceptions\IncorrectRepositoryException;
 use WpifyWooDeps\Wpify\Model\Exceptions\RepositoryNotInitialized;
@@ -110,20 +108,9 @@ class PostRepository extends Repository
      */
     public function save(ModelInterface $model): ModelInterface
     {
-        $data = array();
-        foreach ($model->props() as $prop) {
-            if ($prop['readonly']) {
-                continue;
-            }
-            $source = $prop['source'] ?? null;
-            $key = $source->key ?? $prop['name'];
-            if (method_exists($model, 'persist_' . $prop['name'])) {
-                $model->{'persist_' . $prop['name']}($model->{$prop['name']});
-            } elseif ($source instanceof SourceObject) {
-                $data[$key] = $model->{$prop['name']};
-            } elseif ($source instanceof Meta) {
-                $data['meta_input'][$key] = $model->{$prop['name']};
-            }
+        ['data' => $data, 'meta' => $meta] = $this->collect_persistable_props($model);
+        if ($meta) {
+            $data['meta_input'] = $meta;
         }
         if ($data['ID'] > 0) {
             $result = wp_update_post($data, \true);

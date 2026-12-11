@@ -794,6 +794,7 @@ class ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107
         'WpifyWooDeps\\Wpify\\Model\\SiteRepository' => __DIR__ . '/..' . '/wpify/model/src/SiteRepository.php',
         'WpifyWooDeps\\Wpify\\Model\\Term' => __DIR__ . '/..' . '/wpify/model/src/Term.php',
         'WpifyWooDeps\\Wpify\\Model\\TermRepository' => __DIR__ . '/..' . '/wpify/model/src/TermRepository.php',
+        'WpifyWooDeps\\Wpify\\Model\\Transaction' => __DIR__ . '/..' . '/wpify/model/src/Transaction.php',
         'WpifyWooDeps\\Wpify\\Model\\User' => __DIR__ . '/..' . '/wpify/model/src/User.php',
         'WpifyWooDeps\\Wpify\\Model\\UserRepository' => __DIR__ . '/..' . '/wpify/model/src/UserRepository.php',
         'WpifyWooDeps\\Wpify\\PluginUtils\\PluginUtils' => __DIR__ . '/..' . '/wpify/plugin-utils/src/PluginUtils.php',

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.12.3] - 2026-11-30
+
+### Fixed
+- `multi_select` removes and reorders the item that was clicked or dragged when the saved value contains empty entries (`''`, `null`). The list hides those entries, but the trash button and drag-and-drop used the position in the rendered list as the position in the value, so with `['', 'a', 'b']` removing "B" removed "A" instead and reordering moved the wrong values. Removal and reordering now use each item's position in the value; empty entries keep their place.
+- `multi_select` shows a saved numeric `0` value (e.g. from Gutenberg block attributes); it was hidden and could not be removed.
+- The collapsed `multi_group` row title of a `multi_select` counts only visible items in its `(+N)` suffix.
+- Picking the empty "No options found" placeholder of an async `multi_select` no longer adds an invisible empty entry to the value.
+- WCF's stylesheet no longer changes WooCommerce's own product panel fields or fields of other plugins in those panels. The rule that sets `width: 95%; float: none` on text, number, email and password inputs inside `.woocommerce_options_panel` matched every input in the panel, so fields made with `woocommerce_wp_text_input()` lost WooCommerce's `float: left` and their help tips were misaligned. It now matches only inputs inside a WCF app instance, with the same specificity as before, so WCF fields look the same.
+- The `cursor: pointer` rule for inactive tabs applies only to WCF's tabs (new `wpifycf-tabs` class on the tab bar), not to every `.nav-tab` in the admin.
+
+## [4.12.2] - 2026-11-26
+
+### Fixed
+- `multi_select` with static `options` shows the labels of saved values again instead of the raw values. Static fields with default settings share one disabled options query (same query key, one query client per page), so a static `multi_select` that mounted after another static `select` or `multi_select` read that field's options into its label store and fell back to the raw value. Selected items and the collapsed `multi_group` row title now take the label from the field's own options first, then from the preresolved / resolved label store, then the raw value.
+- `select` and `multi_select` no longer put browse data into the label store when they have no `options_key`, so an unknown saved value of a static field is never labelled with another field's option.
+
 ## [4.12.1] - 2026-10-13
 
 ### Fixed

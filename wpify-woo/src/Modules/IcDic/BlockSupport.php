@@ -392,9 +392,9 @@ class BlockSupport {
 			return;
 		}
 
-		$billing_country  = $data['country'] ?? $customer->get_billing_country();
+		$billing_country = ! empty( $data['country'] ) ? $data['country'] : $customer->get_billing_country();
 		// Use shipping_country from JS data if available, otherwise fallback to customer/billing
-		$shipping_country = $data['shipping_country'] ?? $this->module->get_shipping_country_with_fallback( $customer, $billing_country );
+		$shipping_country = ! empty( $data['shipping_country'] ) ? $data['shipping_country'] : $this->module->get_shipping_country_with_fallback( $customer, $billing_country );
 		// For dic_cleared, DIC should be empty
 		$dic = ( isset( $data['validation'] ) && $data['validation'] === 'dic_cleared' )
 			? ''

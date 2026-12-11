@@ -2,9 +2,9 @@
 Contributors: wpify, vasikgreif, mejta, martinsvoboda
 Tags: WooCommerce, Czech, Heureka, IČ DIČ, QR Payment
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 5.6.1
+Stable tag: 5.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 7.0
@@ -247,6 +247,12 @@ This plugin is brought to you by the WordPress and WooCommerce experts at [wpify
 == Changelog ==
 
 For older releases, see [changelog.txt](https://plugins.svn.wordpress.org/wpify-woo/trunk/changelog.txt).
+
+= 5.6.2 =
+* Add Withdrawal & Claim — option to turn off withdrawal for company purchases (orders with a company identification number).
+* Change Prices log — for products on sale, the lowest price now covers the 30 days before the discount started.
+* Fix Heureka XML feed — clearer description of the delivery time fields: enter a single number of days, not a range.
+* Fix CRN/VAT — with the export VAT exemption enabled, customers without a country yet no longer get VAT removed temporarily in the checkout, which could change the selected shipping method.
 
 = 5.6.1 =
 * Fix Delivery dates — the delivery country chosen on the product page is now remembered.

@@ -24,7 +24,7 @@ class Plugin extends AbstractPlugin {
 	protected bool $requires_activation = false;
 
 	/** Plugin version */
-	public const VERSION = '5.6.1';
+	public const VERSION = '5.6.2';
 
 	/** Plugin slug name */
 	public const PLUGIN_SLUG = 'wpify-woo';

@@ -4,8 +4,6 @@ declare (strict_types=1);
 namespace WpifyWooDeps\Wpify\Model;
 
 use WP_Comment;
-use WpifyWooDeps\Wpify\Model\Attributes\Meta;
-use WpifyWooDeps\Wpify\Model\Attributes\SourceObject;
 use WpifyWooDeps\Wpify\Model\Exceptions\CouldNotSaveModelException;
 use WpifyWooDeps\Wpify\Model\Exceptions\RepositoryNotInitialized;
 use WpifyWooDeps\Wpify\Model\Interfaces\ModelInterface;
@@ -58,23 +56,18 @@ class CommentRepository extends Repository
      */
     public function save(ModelInterface $model): ModelInterface
     {
-        $data = array();
-        foreach ($model->props() as $prop) {
-            if ($prop['readonly']) {
-                continue;
-            }
-            $source = $prop['source'];
-            if (method_exists($model, 'persist_' . $prop['name'])) {
-                $model->{'persist_' . $prop['name']}($model->{$prop['name']});
-            } elseif ($source instanceof SourceObject) {
-                $key = $source->key ?? $prop['name'];
-                $data[$key] = $model->{$prop['name']};
-            } elseif ($source instanceof Meta) {
-                $key = $source->key ?? $prop['name'];
-                $data['comment_meta'][$key] = $model->{$prop['name']};
+        ['data' => $data, 'meta' => $meta] = $this->collect_persistable_props($model);
+        if ($meta) {
+            $data['comment_meta'] = $meta;
+        }
+        // wpdb stringifies booleans to '' instead of '0'/'1', which breaks
+        // comment status queries — cast them to int first.
+        foreach ($data as $key => $value) {
+            if (is_bool($value)) {
+                $data[$key] = (int) $value;
             }
         }
-        if ($data['comment_ID'] > 0) {
+        if (($data['comment_ID'] ?? 0) > 0) {
             $result = wp_update_comment($data, \true);
             $action = 'update';
         } else {
@@ -84,8 +77,14 @@ class CommentRepository extends Repository
         if (is_wp_error($result)) {
             throw new CouldNotSaveModelException($result->get_error_message());
         }
+        if (\false === $result) {
+            throw new CouldNotSaveModelException('Could not save the comment.');
+        }
+        if ('insert' === $action) {
+            $model->id = $result;
+        }
         if (apply_filters('wpify_model_refresh_model_after_save', \true, $model, $this)) {
-            $model->refresh(get_user_by('id', $result));
+            $model->refresh(get_comment($model->id));
         }
         do_action('wpify_model_repository_save_' . $action, $model, $this);
         return $model;

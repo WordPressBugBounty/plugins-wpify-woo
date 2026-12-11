@@ -32,6 +32,7 @@ class WithdrawalClaimsModule extends AbstractModule {
 	private const META_WARRANTY_EXC   = '_wpify_woo_warranty_excluded';
 	private const META_PERIOD_OVR     = '_wpify_woo_withdrawal_period_override';
 	private const META_WARRANTY_OVR   = '_wpify_woo_warranty_months_override';
+	private const META_BILLING_IC     = '_billing_ic';
 
 	private BlockSupport $block_support;
 
@@ -183,6 +184,14 @@ class WithdrawalClaimsModule extends AbstractModule {
 				'desc'    => __( 'How many days the customer has to withdraw. Statutory minimum is 14 in CZ/SK. Higher values are allowed (consumer-friendly).', 'wpify-woo' ),
 				'default' => '14',
 				'tab'     => 'withdrawal',
+			),
+			array(
+				'id'    => 'withdrawal_exclude_companies',
+				'type'  => 'toggle',
+				'label' => __( 'Company purchases', 'wpify-woo' ),
+				'title' => __( 'Do not allow withdrawal for orders with a company identification number', 'wpify-woo' ),
+				'desc'  => __( 'The statutory right of withdrawal applies to consumers only. When enabled, orders with the identification number filled in (CRN/VAT module) get no withdrawal button or email link and the form rejects them. Claims are not affected.', 'wpify-woo' ),
+				'tab'   => 'withdrawal',
 			),
 			array(
 				'id'           => 'period_start_statuses',
@@ -586,6 +595,15 @@ class WithdrawalClaimsModule extends AbstractModule {
 	// =========================================================================
 
 	/**
+	 * Whether withdrawal is turned off for this order because it was placed by a company.
+	 */
+	private function is_company_withdrawal_excluded( WC_Order $order, string $type ): bool {
+		return 'withdrawal' === $type
+			&& $this->get_setting( 'withdrawal_exclude_companies' )
+			&& '' !== trim( (string) $order->get_meta( self::META_BILLING_IC ) );
+	}
+
+	/**
 	 * Whether a given line item is eligible for the request type.
 	 */
 	public function is_item_eligible( WC_Order $order, $item, string $type, ?\DateTimeInterface $now = null ): array {
@@ -601,6 +619,11 @@ class WithdrawalClaimsModule extends AbstractModule {
 			$reason   = $type === 'withdrawal'
 				? __( 'Excluded by seller (no withdrawal)', 'wpify-woo' )
 				: __( 'Excluded by seller (no warranty)', 'wpify-woo' );
+		}
+
+		if ( $eligible && $this->is_company_withdrawal_excluded( $order, $type ) ) {
+			$eligible = false;
+			$reason   = __( 'Withdrawal is not available for company purchases.', 'wpify-woo' );
 		}
 
 		// Refund check: if all units of this line item are already refunded, the
@@ -1898,6 +1921,9 @@ class WithdrawalClaimsModule extends AbstractModule {
 			$msg = $type === 'withdrawal'
 				? __( 'This order has no items eligible for withdrawal (the period may have expired or items are excluded).', 'wpify-woo' )
 				: __( 'This order has no items eligible for a claim (the warranty may have expired or items are excluded).', 'wpify-woo' );
+			if ( $this->is_company_withdrawal_excluded( $order, $type ) ) {
+				$msg = __( 'Withdrawal is not available for company purchases.', 'wpify-woo' );
+			}
 
 			return new \WP_REST_Response( array(
 				'ok'     => false,
@@ -2054,8 +2080,11 @@ class WithdrawalClaimsModule extends AbstractModule {
 
 		// Period info / no-eligible early return.
 		if ( ! $any_eligible ) {
+			$message = $this->is_company_withdrawal_excluded( $order, $type )
+				? __( 'Withdrawal is not available for company purchases.', 'wpify-woo' )
+				: __( 'No eligible items in this order.', 'wpify-woo' );
 			?>
-			<p class="woocommerce-info"><?php esc_html_e( 'No eligible items in this order.', 'wpify-woo' ); ?></p>
+			<p class="woocommerce-info"><?php echo esc_html( $message ); ?></p>
 			<?php
 
 			return ob_get_clean();

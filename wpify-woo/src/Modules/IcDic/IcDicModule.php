@@ -623,6 +623,17 @@ class IcDicModule extends AbstractModule {
 			$shop_country
 		);
 
+		// Unknown destination (e.g. guest before entering an address) must not be treated as a non-EU export.
+		if ( empty( $destination_country ) ) {
+			$result = array(
+				'exempt' => false,
+				'reason' => 'standard',
+			);
+
+			/** This filter is documented below */
+			return apply_filters( 'wpify_woo_icdic_vat_exempt_result', $result, $billing_country, $shipping_country, $vat_id, $destination_country );
+		}
+
 		// 1. DOMESTIC SALE - most common case, return early
 		// No VAT exemption possible when destination = shop country
 		if ( $destination_country === $shop_country ) {

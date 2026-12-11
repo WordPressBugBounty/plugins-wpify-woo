@@ -3,7 +3,6 @@
 declare (strict_types=1);
 namespace WpifyWooDeps\Wpify\Model;
 
-use WpifyWooDeps\Wpify\Model\Attributes\Meta;
 use WpifyWooDeps\Wpify\Model\Exceptions\CouldNotSaveModelException;
 use WpifyWooDeps\Wpify\Model\Exceptions\RepositoryNotInitialized;
 use WpifyWooDeps\Wpify\Model\Interfaces\ModelInterface;
@@ -75,7 +74,7 @@ class TermRepository extends Repository
     public function save(ModelInterface $model): ModelInterface
     {
         $data = array();
-        $taxonomy = $model->taxonomy ?? $this->taxonomy();
+        $taxonomy = $model->taxonomy ?: $this->taxonomy();
         if ($model->id > 0) {
             $result = wp_update_term($model->id, $taxonomy, array('name' => $model->name, 'slug' => $model->slug, 'term_group' => $model->group, 'description' => $model->description, 'parent' => $model->parent_id, 'alias_of' => $model->alias_of));
             $action = 'update';
@@ -87,17 +86,9 @@ class TermRepository extends Repository
             throw new CouldNotSaveModelException($result->get_error_message(), 0, $result);
         }
         $term_id = is_array($result) ? $result['term_id'] : $result;
-        foreach ($model->props() as $prop) {
-            if ($prop['readonly']) {
-                continue;
-            }
-            $source = $prop['source'];
-            if (method_exists($model, 'persist_' . $prop['name'])) {
-                $model->{'persist_' . $prop['name']}($model->{$prop['name']});
-            } elseif ($source instanceof Meta) {
-                $meta_key = $source->key ?? $prop['name'];
-                update_term_meta($term_id, $meta_key, $model->{$prop['name']});
-            }
+        $meta = $this->collect_persistable_props($model)['meta'];
+        foreach ($meta as $meta_key => $value) {
+            update_term_meta($term_id, $meta_key, $value);
         }
         if (apply_filters('wpify_model_refresh_model_after_save', \true, $model, $this)) {
             $model->refresh(get_term($term_id, $taxonomy));
@@ -115,7 +106,7 @@ class TermRepository extends Repository
      */
     public function delete(ModelInterface $model, bool $force_delete = \true): bool
     {
-        return !is_wp_error(wp_delete_term($model->id, $model->taxonomy ?? $this->taxonomy()));
+        return !is_wp_error(wp_delete_term($model->id, $model->taxonomy ?: $this->taxonomy()));
     }
     /**
      * Finds posts matching the given arguments.

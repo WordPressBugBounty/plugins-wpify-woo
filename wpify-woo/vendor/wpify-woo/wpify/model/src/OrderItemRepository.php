@@ -42,7 +42,10 @@ class OrderItemRepository extends Repository
             $wc_order_item = $source;
         }
         if (!$wc_order_item && is_numeric($source)) {
-            $wc_order_item = new \WC_Order_Item($source);
+            $item_object = \WC_Order_Factory::get_order_item($source);
+            if ($item_object) {
+                $wc_order_item = $item_object;
+            }
         }
         if ($wc_order_item) {
             $model_class = $this->model();
@@ -88,7 +91,7 @@ class OrderItemRepository extends Repository
         if (is_wp_error($result)) {
             throw new CouldNotSaveModelException($result->get_error_message());
         }
-        $model->refresh($result);
+        $model->refresh();
         return $model;
     }
     /**
