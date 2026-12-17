@@ -4,7 +4,7 @@ Tags: WooCommerce, Czech, Heureka, IČ DIČ, QR Payment
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 5.6.2
+Stable tag: 5.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 7.0
@@ -247,6 +247,10 @@ This plugin is brought to you by the WordPress and WooCommerce experts at [wpify
 == Changelog ==
 
 For older releases, see [changelog.txt](https://plugins.svn.wordpress.org/wpify-woo/trunk/changelog.txt).
+
+= 5.6.3 =
+* Fix deprecation notices filling the error log on PHP 8.4 and newer.
+* Fix Withdrawal & Claim — the form now finds orders by the number from Sequential Order Numbers for WooCommerce.
 
 = 5.6.2 =
 * Add Withdrawal & Claim — option to turn off withdrawal for company purchases (orders with a company identification number).

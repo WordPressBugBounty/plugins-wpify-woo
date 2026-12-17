@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wpify/woo',
-        'pretty_version' => '5.6.2',
-        'version' => '5.6.2.0',
-        'reference' => 'ade8f7cbf55d60145ee3ced3fc53193c631a3fbc',
+        'pretty_version' => '5.6.3',
+        'version' => '5.6.3.0',
+        'reference' => 'ba54fb8adeaca2751ce2550a914a4f9115ea9be4',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'wpify/woo' => array(
-            'pretty_version' => '5.6.2',
-            'version' => '5.6.2.0',
-            'reference' => 'ade8f7cbf55d60145ee3ced3fc53193c631a3fbc',
+            'pretty_version' => '5.6.3',
+            'version' => '5.6.3.0',
+            'reference' => 'ba54fb8adeaca2751ce2550a914a4f9115ea9be4',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

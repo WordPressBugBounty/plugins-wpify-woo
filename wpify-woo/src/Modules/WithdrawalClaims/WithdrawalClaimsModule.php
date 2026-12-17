@@ -738,11 +738,10 @@ class WithdrawalClaimsModule extends AbstractModule {
 			}
 		}
 
-		// Built-in WC search — HPOS-aware. Plugins like Sequential Order Numbers
-		// for WooCommerce extend it via woocommerce_shop_order_search_fields /
-		// woocommerce_cot_shop_order_search_results. Match exactly to avoid
+		// Built-in WC search (HPOS-aware, extended by custom order number
+		// plugins) plus their own lookups. Match exactly to avoid
 		// partial-substring hits.
-		foreach ( wc_order_search( $identifier ) as $id ) {
+		foreach ( $this->search_order_ids( $identifier ) as $id ) {
 			$order = wc_get_order( (int) $id );
 			if ( $order instanceof WC_Order && (string) $order->get_order_number() === $identifier ) {
 				return $order;
@@ -781,8 +780,7 @@ class WithdrawalClaimsModule extends AbstractModule {
 			$candidates[] = (int) $normalized;
 		}
 
-		// Sequential-number plugins that hook into WC search.
-		foreach ( wc_order_search( $normalized ) as $id ) {
+		foreach ( $this->search_order_ids( $normalized ) as $id ) {
 			$candidates[] = (int) $id;
 		}
 
@@ -796,6 +794,24 @@ class WithdrawalClaimsModule extends AbstractModule {
 		}
 
 		return null;
+	}
+
+	/**
+	 * Candidate order IDs for a visible order number. Callers must confirm the
+	 * match via get_order_number(). Sequential Order Numbers for WooCommerce
+	 * (SkyVerge) extends WC search only in wp-admin, so on the frontend and in
+	 * REST its own lookup is needed.
+	 *
+	 * @return int[]
+	 */
+	private function search_order_ids( string $number ): array {
+		$ids = array_map( 'intval', wc_order_search( $number ) );
+
+		if ( function_exists( 'wc_sequential_order_numbers' ) ) {
+			$ids[] = (int) wc_sequential_order_numbers()->find_order_by_order_number( $number );
+		}
+
+		return array_unique( array_filter( $ids ) );
 	}
 
 	/**

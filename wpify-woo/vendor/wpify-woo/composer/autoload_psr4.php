@@ -28,7 +28,6 @@ return array(
     'WpifyWooDeps\\Psr\\Http\\Message\\' => array($vendorDir . '/psr/http-factory/src', $vendorDir . '/psr/http-message/src'),
     'WpifyWooDeps\\Psr\\Http\\Client\\' => array($vendorDir . '/psr/http-client/src'),
     'WpifyWooDeps\\Psr\\Container\\' => array($vendorDir . '/psr/container/src'),
-    'WpifyWooDeps\\PhpDocReader\\' => array($vendorDir . '/php-di/phpdoc-reader/src/PhpDocReader'),
     'WpifyWooDeps\\Nette\\' => array($vendorDir . '/nette/utils/src'),
     'WpifyWooDeps\\Laravel\\SerializableClosure\\' => array($vendorDir . '/laravel/serializable-closure/src'),
     'WpifyWooDeps\\Invoker\\' => array($vendorDir . '/php-di/invoker/src'),

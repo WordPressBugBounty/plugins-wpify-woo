@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107
+class ComposerStaticInita23c9731236c9ac5e262aca4a1507be0
 {
     public static $files = array (
         'wpifywoodeps6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
@@ -42,7 +42,6 @@ class ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107
             'WpifyWooDeps\\Psr\\Http\\Message\\' => 30,
             'WpifyWooDeps\\Psr\\Http\\Client\\' => 29,
             'WpifyWooDeps\\Psr\\Container\\' => 27,
-            'WpifyWooDeps\\PhpDocReader\\' => 26,
             'WpifyWooDeps\\Nette\\' => 19,
             'WpifyWooDeps\\Laravel\\SerializableClosure\\' => 41,
             'WpifyWooDeps\\Invoker\\' => 21,
@@ -147,10 +146,6 @@ class ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107
         'WpifyWooDeps\\Psr\\Container\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
-        ),
-        'WpifyWooDeps\\PhpDocReader\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/php-di/phpdoc-reader/src/PhpDocReader',
         ),
         'WpifyWooDeps\\Nette\\' => 
         array (
@@ -276,8 +271,8 @@ class ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107
         'WpifyWooDeps\\DASPRiD\\Enum\\Exception\\SerializeNotSupportedException' => __DIR__ . '/..' . '/dasprid/enum/src/Exception/SerializeNotSupportedException.php',
         'WpifyWooDeps\\DASPRiD\\Enum\\Exception\\UnserializeNotSupportedException' => __DIR__ . '/..' . '/dasprid/enum/src/Exception/UnserializeNotSupportedException.php',
         'WpifyWooDeps\\DASPRiD\\Enum\\NullValue' => __DIR__ . '/..' . '/dasprid/enum/src/NullValue.php',
-        'WpifyWooDeps\\DI\\Annotation\\Inject' => __DIR__ . '/..' . '/php-di/php-di/src/Annotation/Inject.php',
-        'WpifyWooDeps\\DI\\Annotation\\Injectable' => __DIR__ . '/..' . '/php-di/php-di/src/Annotation/Injectable.php',
+        'WpifyWooDeps\\DI\\Attribute\\Inject' => __DIR__ . '/..' . '/php-di/php-di/src/Attribute/Inject.php',
+        'WpifyWooDeps\\DI\\Attribute\\Injectable' => __DIR__ . '/..' . '/php-di/php-di/src/Attribute/Injectable.php',
         'WpifyWooDeps\\DI\\CompiledContainer' => __DIR__ . '/..' . '/php-di/php-di/src/CompiledContainer.php',
         'WpifyWooDeps\\DI\\Compiler\\Compiler' => __DIR__ . '/..' . '/php-di/php-di/src/Compiler/Compiler.php',
         'WpifyWooDeps\\DI\\Compiler\\ObjectCreationCompiler' => __DIR__ . '/..' . '/php-di/php-di/src/Compiler/ObjectCreationCompiler.php',
@@ -291,7 +286,7 @@ class ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107
         'WpifyWooDeps\\DI\\Definition\\Definition' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Definition.php',
         'WpifyWooDeps\\DI\\Definition\\Dumper\\ObjectDefinitionDumper' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Dumper/ObjectDefinitionDumper.php',
         'WpifyWooDeps\\DI\\Definition\\EnvironmentVariableDefinition' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/EnvironmentVariableDefinition.php',
-        'WpifyWooDeps\\DI\\Definition\\Exception\\InvalidAnnotation' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Exception/InvalidAnnotation.php',
+        'WpifyWooDeps\\DI\\Definition\\Exception\\InvalidAttribute' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Exception/InvalidAttribute.php',
         'WpifyWooDeps\\DI\\Definition\\Exception\\InvalidDefinition' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Exception/InvalidDefinition.php',
         'WpifyWooDeps\\DI\\Definition\\ExtendsPreviousDefinition' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/ExtendsPreviousDefinition.php',
         'WpifyWooDeps\\DI\\Definition\\FactoryDefinition' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/FactoryDefinition.php',
@@ -314,7 +309,7 @@ class ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107
         'WpifyWooDeps\\DI\\Definition\\Resolver\\ParameterResolver' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Resolver/ParameterResolver.php',
         'WpifyWooDeps\\DI\\Definition\\Resolver\\ResolverDispatcher' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Resolver/ResolverDispatcher.php',
         'WpifyWooDeps\\DI\\Definition\\SelfResolvingDefinition' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/SelfResolvingDefinition.php',
-        'WpifyWooDeps\\DI\\Definition\\Source\\AnnotationBasedAutowiring' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Source/AnnotationBasedAutowiring.php',
+        'WpifyWooDeps\\DI\\Definition\\Source\\AttributeBasedAutowiring' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Source/AttributeBasedAutowiring.php',
         'WpifyWooDeps\\DI\\Definition\\Source\\Autowiring' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Source/Autowiring.php',
         'WpifyWooDeps\\DI\\Definition\\Source\\DefinitionArray' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Source/DefinitionArray.php',
         'WpifyWooDeps\\DI\\Definition\\Source\\DefinitionFile' => __DIR__ . '/..' . '/php-di/php-di/src/Definition/Source/DefinitionFile.php',
@@ -333,7 +328,9 @@ class ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107
         'WpifyWooDeps\\DI\\Invoker\\DefinitionParameterResolver' => __DIR__ . '/..' . '/php-di/php-di/src/Invoker/DefinitionParameterResolver.php',
         'WpifyWooDeps\\DI\\Invoker\\FactoryParameterResolver' => __DIR__ . '/..' . '/php-di/php-di/src/Invoker/FactoryParameterResolver.php',
         'WpifyWooDeps\\DI\\NotFoundException' => __DIR__ . '/..' . '/php-di/php-di/src/NotFoundException.php',
+        'WpifyWooDeps\\DI\\Proxy\\NativeProxyFactory' => __DIR__ . '/..' . '/php-di/php-di/src/Proxy/NativeProxyFactory.php',
         'WpifyWooDeps\\DI\\Proxy\\ProxyFactory' => __DIR__ . '/..' . '/php-di/php-di/src/Proxy/ProxyFactory.php',
+        'WpifyWooDeps\\DI\\Proxy\\ProxyFactoryInterface' => __DIR__ . '/..' . '/php-di/php-di/src/Proxy/ProxyFactoryInterface.php',
         'WpifyWooDeps\\DragonBe\\Vies\\CheckVatResponse' => __DIR__ . '/..' . '/dragonbe/vies/src/Vies/CheckVatResponse.php',
         'WpifyWooDeps\\DragonBe\\Vies\\HeartBeat' => __DIR__ . '/..' . '/dragonbe/vies/src/Vies/HeartBeat.php',
         'WpifyWooDeps\\DragonBe\\Vies\\Validator\\ValidatorAT' => __DIR__ . '/..' . '/dragonbe/vies/src/Vies/Validator/ValidatorAT.php',
@@ -555,7 +552,6 @@ class ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107
         'WpifyWooDeps\\Laravel\\SerializableClosure\\Contracts\\Signer' => __DIR__ . '/..' . '/laravel/serializable-closure/src/Contracts/Signer.php',
         'WpifyWooDeps\\Laravel\\SerializableClosure\\Exceptions\\InvalidSignatureException' => __DIR__ . '/..' . '/laravel/serializable-closure/src/Exceptions/InvalidSignatureException.php',
         'WpifyWooDeps\\Laravel\\SerializableClosure\\Exceptions\\MissingSecretKeyException' => __DIR__ . '/..' . '/laravel/serializable-closure/src/Exceptions/MissingSecretKeyException.php',
-        'WpifyWooDeps\\Laravel\\SerializableClosure\\Exceptions\\PhpVersionNotSupportedException' => __DIR__ . '/..' . '/laravel/serializable-closure/src/Exceptions/PhpVersionNotSupportedException.php',
         'WpifyWooDeps\\Laravel\\SerializableClosure\\SerializableClosure' => __DIR__ . '/..' . '/laravel/serializable-closure/src/SerializableClosure.php',
         'WpifyWooDeps\\Laravel\\SerializableClosure\\Serializers\\Native' => __DIR__ . '/..' . '/laravel/serializable-closure/src/Serializers/Native.php',
         'WpifyWooDeps\\Laravel\\SerializableClosure\\Serializers\\Signed' => __DIR__ . '/..' . '/laravel/serializable-closure/src/Serializers/Signed.php',
@@ -615,10 +611,6 @@ class ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107
         'WpifyWooDeps\\Nette\\Utils\\Type' => __DIR__ . '/..' . '/nette/utils/src/Utils/Type.php',
         'WpifyWooDeps\\Nette\\Utils\\UnknownImageFileException' => __DIR__ . '/..' . '/nette/utils/src/Utils/exceptions.php',
         'WpifyWooDeps\\Nette\\Utils\\Validators' => __DIR__ . '/..' . '/nette/utils/src/Utils/Validators.php',
-        'WpifyWooDeps\\PhpDocReader\\AnnotationException' => __DIR__ . '/..' . '/php-di/phpdoc-reader/src/PhpDocReader/AnnotationException.php',
-        'WpifyWooDeps\\PhpDocReader\\PhpDocReader' => __DIR__ . '/..' . '/php-di/phpdoc-reader/src/PhpDocReader/PhpDocReader.php',
-        'WpifyWooDeps\\PhpDocReader\\PhpParser\\TokenParser' => __DIR__ . '/..' . '/php-di/phpdoc-reader/src/PhpDocReader/PhpParser/TokenParser.php',
-        'WpifyWooDeps\\PhpDocReader\\PhpParser\\UseStatementParser' => __DIR__ . '/..' . '/php-di/phpdoc-reader/src/PhpDocReader/PhpParser/UseStatementParser.php',
         'WpifyWooDeps\\PhpToken' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/PhpToken.php',
         'WpifyWooDeps\\Psr\\Container\\ContainerExceptionInterface' => __DIR__ . '/..' . '/psr/container/src/ContainerExceptionInterface.php',
         'WpifyWooDeps\\Psr\\Container\\ContainerInterface' => __DIR__ . '/..' . '/psr/container/src/ContainerInterface.php',
@@ -890,9 +882,9 @@ class ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitf5913a8957c1c8b59b880ca88f0de107::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInita23c9731236c9ac5e262aca4a1507be0::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInita23c9731236c9ac5e262aca4a1507be0::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInita23c9731236c9ac5e262aca4a1507be0::$classMap;
 
         }, null, ClassLoader::class);
     }
